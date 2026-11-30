@@ -93,6 +93,35 @@ window.komaDocument = (() => {
         el.style.cssText=`position:absolute;top:0;width:${W}px;height:${H}px;border:0;transform-origin:top left;visibility:hidden;background:${spec.options.background}`;
         return el;
     }
+    function padScrollExtent(doc, vertical) {
+        const root = doc.documentElement;
+        const step = vertical ? H : W;
+
+        const extent = vertical
+            ? root.scrollHeight
+            : root.scrollWidth;
+
+        const count = Math.ceil(extent / step);
+        const target = count * step;
+
+        if (extent >= target) return;
+
+        const spacer = doc.createElement('div');
+        spacer.setAttribute('aria-hidden', 'true');
+
+        spacer.style.cssText = `
+            position: absolute !important;
+            display: block !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+            width: 1px !important;
+            height: 1px !important;
+            left: ${vertical ? 0 : target - 1}px !important;
+            top: ${vertical ? target - 1 : 0}px !important;
+        `;
+
+        root.append(spacer);
+    }
     async function prepare(frame,el,run) {
         const loaded=new Promise((resolve,reject)=>{
             const timer=setTimeout(()=>reject(new Error(message('loadTimeout'))),15000);
@@ -147,6 +176,12 @@ window.komaDocument = (() => {
         await Promise.race([doc.fonts.ready,new Promise(resolve=>setTimeout(resolve,3000))]);
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
         if(run!==serial)return;
+
+        // Pad scroll extent to a full page boundary.
+        if(!frame.fixed) {
+            padScrollExtent(doc,frame.vertical);
+        }
+
         doc.addEventListener('click',event=>{
             const a=event.target.closest('a[href]');if(!a)return;event.preventDefault();
             const url=new URL(a.href);if(!url.href.startsWith(spec.base))return;
