@@ -15,7 +15,7 @@ affiliated with the original project and does not include its code, artwork, or 
 - **v2 is the latest series**, extending the MangaMeeya-inspired
   image and document viewer with local video playback, video controls, saved
   cover selection, and video preferences through Qt Multimedia. The version
-  documented here is **v2.0.0**.
+  documented here is **v2.0.1**.
 - **v1 is the maintained image and document viewer series**, inspired by
   MangaMeeya, without video playback. Its published documentation remains at
   the existing site URLs.
@@ -296,6 +296,7 @@ THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH RE
 
 ## Changelog
 
+- **v2.0.1**: Fix page alignment in vertical EPUBs by padding reflowable document scroll extents to full page boundaries.
 - **v2.0.0**: Add local video playback, track and subtitle controls, A-B repeat, deinterlacing, video covers, and automatic/software decoding preferences. Extend previous/next file navigation to individual images and remove the fixed disk cache capacity limit. Preserve v1 documentation and publish the v2 guide under `/v2/`.
 - **v1.7.3**: Fix Linux AppImage menu-launch text input when input-method environment variables are unset or empty. Preserve explicit preference lists and other input-method selections.
 - **v1.7.2**: Fix Linux AppImage text input in Fcitx environments by falling back to the bundled IBus bridge. Preserve explicit input-module preference lists and other input-method selections.

@@ -5,10 +5,11 @@ the existing Build and Rocky/Ubuntu AppImage workflows, assembles their verified
 outputs, uploads them to a draft, checks the uploaded assets, and publishes the
 complete Release. It never creates or moves Git tags.
 
-## v2.0.0の公開準備
+## v2.0.1の公開準備
 
-公開対象の版番号は`2.0.0`です。CMake・両vcpkg manifest・README・日英の更新履歴を揃えます。
-ローカル編集だけではtag・Releaseを公開しません。既存のv1タグは変更しません。
+公開対象の版番号は`2.0.1`です。CMake・両vcpkg manifest・README・日英の更新履歴を揃えます。
+縦書きEPUBのページ表示を修正する保守リリースです。
+ローカル編集だけではtag・Releaseを公開しません。既存のタグは変更しません。
 公開文書はmain-v1がv1、mainがv2を各branchの原稿から生成します。
 共通のgh-pagesにv1をルートと`/v1/`、v2を`/v2/`へ保存し、他版を保持してPagesへ公開します。
 PagesとReleaseの文書検査はv2の原稿だけを同じbuild_guide関数で生成し、固定v1原稿を取得しません。
@@ -16,13 +17,15 @@ Release workflowはgh-pagesやPagesを更新しません。
 公開条件と初回移行は[CIの文書公開設定](ci.md#documentation-and-github-pages)を参照してください。
 READMEの主リンクは`/v2/`と`/v2/en/`へ向け、v1の従来URLも併記します。
 v2のReleaseノートのインストール案内も`/v2/`以下を使います。
-README・ガイド・版切替メニューはv2.0.0向けの表記に揃えます。
+README・ガイド・版切替メニューはv2.0.1向けの表記に揃えます。
 `main-v1`はv1.x、`main`はv2.xの保守先とし、文書URLは維持します。
 
 通常の手動Release実行は検査と成果物組立のみです。公開前に管理者が3 OSの検査・
 依存ライセンス表示・対応ソース・checksumを確認し、最終commitと一致する新しいtagを
 明示的に作成してpushします。既存tagや既存Releaseを再利用・移動しません。tagのcommitが`origin/main`へ反映済みであることもworkflowで検査します。
 キャッシュ形式`thumbnails-v2`は維持し、版番号変更だけで消去・再生成しません。
+インストール文書のファイル名例は、確認済みv2.0.0のものを維持します。
+v2.0.1のCIと配布成果物を確認してから、必要に応じて例を更新します。
 v2の手動検査はRun workflowでブランチを`main`に指定する。3 OS Buildと
 Rocky/Ubuntu AppImageの検査を新しいrunで実行し、`komamimic-release-bundle`を保存する。
 既存Release・Gitタグ・Pagesは更新しない。
@@ -35,12 +38,11 @@ Rocky/Ubuntu AppImageの検査を新しいrunで実行し、`komamimic-release-b
 4. 成功した最終commitへ管理者が注釈付きタグを付けてpushします。
 
    ```sh
-   git tag -a v2.0.0 <confirmed-commit> -m "KomaMimic v2.0.0"
-   git push origin v2.0.0
+   git tag -a v2.0.1 <confirmed-commit> -m "KomaMimic v2.0.1"
+   git push origin v2.0.1
    ```
 
 5. タグで起動したReleaseの完了と公開assetを確認します。v2日英ガイドへのリンクも確認します。
-   公開後、main-v1のトップに残るv2.0.0の公開準備中表記はmain-v1で更新します。
 
 既存タグ・Releaseの上書きはしません。手動実行の成功だけで正式公開済みとは扱いません。
 
@@ -95,12 +97,12 @@ The regular source-change Build trigger and the Pages workflow remain separate.
 
 ## Release assets
 
-For version 2.0.0, the binary assets are:
+For version 2.0.1, the binary assets are:
 
-- `KomaMimic-2.0.0-windows-x86_64.zip`
-- `KomaMimic-2.0.0-macos-arm64.dmg`
-- `KomaMimic-2.0.0-macos-arm64.app.zip`
-- `KomaMimic-2.0.0-linux-x86_64.zip`
+- `KomaMimic-2.0.1-windows-x86_64.zip`
+- `KomaMimic-2.0.1-macos-arm64.dmg`
+- `KomaMimic-2.0.1-macos-arm64.app.zip`
+- `KomaMimic-2.0.1-linux-x86_64.zip`
 
 The Linux ZIP contains the AppImage, `komamimic.desktop`, `komamimic.png`, its build
 manifest/checksums, and `sources/`. The launcher targets `~/.local/bin/`. AppImage

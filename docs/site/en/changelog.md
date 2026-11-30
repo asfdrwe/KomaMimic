@@ -2,6 +2,10 @@
 
 [日本語](../changelog.md) | English
 
+## v2.0.1
+
+- Fix page alignment in vertical EPUBs by padding reflowable document scroll extents to full page boundaries.
+
 ## v2.0.0
 
 - Add video playback with play, pause, stop, seeking, speed and volume controls, audio and embedded subtitle selection, and A-B repeat.

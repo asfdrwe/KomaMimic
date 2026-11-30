@@ -1,6 +1,6 @@
 # KomaMimic v2 Guide
 
-This guide covers v2.0.0 of the latest v2 series, which adds video playback.
+This guide covers v2.0.1 of the latest v2 series, which adds video playback.
 
 [日本語](../index.md) | English
 
